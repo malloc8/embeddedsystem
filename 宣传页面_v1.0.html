@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一汽丰田具身智能系统 V3.1 - 基于大数据与 AI Agent 的下一代智能服务体系</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --toyota-red: #EB0A1E;
+            --toyota-black: #000000;
+            --toyota-gray: #5B5B5B;
+            --tech-blue: #0066CC;
+            --ai-purple: #6B46C1;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+            overflow-x: hidden;
+            background: #f8f9fa;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: linear-gradient(135deg, var(--toyota-black) 0%, #1a1a1a 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        .navbar-brand span {
+            color: var(--toyota-red);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--toyota-red) !important;
+        }
+
+        /* Hero 区域 */
+        .hero-section {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            padding: 100px 0;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .btn-hero {
+            background: white;
+            color: var(--gradient-start);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        /* 特性展示区 */
+        .features-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--toyota-black);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--toyota-gray);
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            height: 100%;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--toyota-red);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--toyota-black);
+        }
+
+        .feature-desc {
+            color: var(--toyota-gray);
+            line-height: 1.8;
+        }
+
+        /* 核心功能展示 */
+        .core-features {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .core-feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .core-feature-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .core-feature-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--toyota-red) 0%, #ff4757 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 2rem;
+            flex-shrink: 0;
+        }
+
+        .core-feature-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .core-feature-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--toyota-black);
+        }
+
+        .core-feature-content p {
+            color: var(--toyota-gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* 数据展示区 */
+        .data-section {
+            padding: 100px 0;
+            background: var(--toyota-black);
+            color: white;
+        }
+
+        .data-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .data-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.05);
+        }
+
+        .data-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--toyota-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .data-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* 应用场景 */
+        .scenarios-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .scenario-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 400px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .scenario-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+        }
+
+        .scenario-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: white;
+        }
+
+        .scenario-number {
+            font-size: 4rem;
+            font-weight: 800;
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+        }
+
+        .scenario-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .scenario-steps {
+            list-style: none;
+        }
+
+        .scenario-steps li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .scenario-steps li::before {
+            content: '✓';
+            margin-right: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* CTA 区域 */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--toyota-red) 0%, #ff4757 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--toyota-red);
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: none;
+            transition: all 0.3s;
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--toyota-black);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .core-feature-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .core-feature-icon {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* 图表容器 */
+        .chart-container {
+            width: 100%;
+            height: 400px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">一汽丰田<span>具身智能</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">首页</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">核心特性</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#functions">功能模块</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#scenarios">应用场景</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#data">数据洞察</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title fade-in">一汽丰田具身智能系统 V3.1</h1>
+                        <p class="hero-subtitle fade-in">基于大数据与 AI Agent 的下一代智能服务体系<br>赋能汽车销售与售后服务全场景</p>
+                        <button class="btn-hero fade-in" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+                            <i class="bi bi-rocket-takeoff me-2"></i>探索未来
+                        </button>
+                        <div class="hero-stats fade-in">
+                            <div class="stat-item">
+                                <span class="stat-number">28</span>
+                                <span class="stat-label">AI 智能体</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">102</span>
+                                <span class="stat-label">智能终端</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">32</span>
+                                <span class="stat-label">覆盖城市</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">5.28 万</span>
+                                <span class="stat-label">用户画像</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心特性 -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>六大核心特性</h2>
+                <p>重新定义汽车行业的智能化服务标准</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-brain"></i>
+                        </div>
+                        <h3 class="feature-title">AI Agent 智能体</h3>
+                        <p class="feature-desc">超过 50 个 AI 智能体协同工作，覆盖销售、售后、车展、保险、二手车等全业务场景，实现智能化服务全覆盖。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h3 class="feature-title">大数据驱动</h3>
+                        <p class="feature-desc">基于 379.25 万用户画像深度分析，画像完整度92%，精准洞察用户需求，赋能精准营销。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h3 class="feature-title">多终端协同</h3>
+                        <p class="feature-desc">统一管理机器人、车机、APP、吧唧、无人机等多类智能终端，实现统一调度、高效协同。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-shuffle"></i>
+                        </div>
+                        <h3 class="feature-title">可视化场景编排</h3>
+                        <p class="feature-desc">拖拽式场景编排工具，快速构建业务场景流程，降低使用门槛，敏捷响应业务变化。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-currency-yen"></i>
+                        </div>
+                        <h3 class="feature-title">全国统一客服</h3>
+                        <p class="feature-desc">支持 32 个城市实时报价，响应时间&lt;3 秒，确保价格一致性和透明度，提升客户信任度。</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h3 class="feature-title">知识资产管理</h3>
+                        <p class="feature-desc">3,482 条知识资产，健康度 86%，支持自动解析和智能推荐，打造企业智慧大脑。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 功能模块 -->
+    <section id="functions" class="core-features">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>十大功能模块</h2>
+                <p>全方位覆盖业务需求，构建完整智能生态</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>系统概览 Dashboard</h3>
+                            <p>实时展示全局运营数据和关键指标，包括智能体运行状态、终端在线情况、今日交互量、告警与待办事项，让管理者一目了然。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>智能体中心</h3>
+                            <p>管理所有 AI 智能体的创建、配置、发布和运营，支持机器人、车机、APP、跨端智能体等多种类型，实现全生命周期管理。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>智能客服中心</h3>
+                            <p>快速生成准确报价，支持车型选择、配置版本、地区差异、客户类型识别，自动计算落地总价和金融方案，响应时间仅 2.3 秒。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-bag-heart"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>增值服务商城</h3>
+                            <p>提供车载用品、保养套餐、延保服务、本地生活、保险金融、积分兑换等 6 大类 1,248 个商品，本月 GMV 达 86.5 万。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-person-vcard"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>用户画像洞察中心</h3>
+                            <p>深度分析用户行为、偏好和需求，实时追踪关注车型、高频问题、竞品对比，为精准营销提供数据支持。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-database"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>知识资产中心</h3>
+                            <p>管理知识库、话术包、文档素材，支持 PDF/Excel/Word 自动解析为知识条目，健康度综合评分 86%。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-puzzle"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>技能与场景工场</h3>
+                            <p>可视化编排业务场景流程，支持触发、交互、动作、业务、条件等节点拖拽，快速构建典型研销一体场景。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>终端与设备管理</h3>
+                            <p>管理机器人、车机、吧唧、无人机等设备，支持 OTA 远程升级、状态监控、故障预警，设备在线率超 90%。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>组织与成员管理</h3>
+                            <p>管理 32 家经销商门店、186 名系统成员、8 个系统角色，权限合规率 98.5%，确保组织高效运转。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <div class="core-feature-item">
+                        <div class="core-feature-icon">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+                        <div class="core-feature-content">
+                            <h3>数据与运营</h3>
+                            <p>交互数据分析、智能体运营数据、终端使用统计、业务转化漏斗、自定义报表导出，全面赋能运营决策。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section id="scenarios" class="scenarios-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>典型应用场景</h2>
+                <p>覆盖汽车销售与售后服务全链路</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 fade-in">
+                    <div class="scenario-card">
+                        <div class="scenario-bg" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                        <div class="scenario-content">
+                            <span class="scenario-number">01</span>
+                            <h3 class="scenario-title">展厅接待</h3>
+                            <ul class="scenario-steps">
+                                <li>客户进店识别</li>
+                                <li>机器人主动欢迎</li>
+                                <li>意向车型问答</li>
+                                <li>车型讲解与方案对比</li>
+                                <li>试驾邀约</li>
+                                <li>成交登记/线索回流 CRM</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 fade-in">
+                    <div class="scenario-card">
+                        <div class="scenario-bg" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                        <div class="scenario-content">
+                            <span class="scenario-number">02</span>
+                            <h3 class="scenario-title">售后服务</h3>
+                            <ul class="scenario-steps">
+                                <li>车主到店识别</li>
+                                <li>工单查询与说明</li>
+                                <li>保养政策介绍</li>
+                                <li>维修进度说明</li>
+                                <li>费用说明与支付</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 fade-in">
+                    <div class="scenario-card">
+                        <div class="scenario-bg" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                        <div class="scenario-content">
+                            <span class="scenario-number">03</span>
+                            <h3 class="scenario-title">车展引流</h3>
+                            <ul class="scenario-steps">
+                                <li>展位互动引流</li>
+                                <li>车型展示讲解</li>
+                                <li>活动政策介绍</li>
+                                <li>线索收集</li>
+                                <li>后续跟进</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 fade-in">
+                    <div class="scenario-card">
+                        <div class="scenario-bg" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                        <div class="scenario-content">
+                            <span class="scenario-number">04</span>
+                            <h3 class="scenario-title">智能客服</h3>
+                            <ul class="scenario-steps">
+                                <li>车型选择</li>
+                                <li>配置版本选择</li>
+                                <li>地区选择</li>
+                                <li>客户类型识别</li>
+                                <li>快速报价生成</li>
+                                <li>金融方案推荐</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据展示 -->
+    <section id="data" class="data-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2 style="color: white;">运营数据亮点</h2>
+                <p style="color: rgba(255,255,255,0.8);">用数据说话，见证智能化转型成果</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">12.8K</div>
+                        <div class="data-label">本月交互总量</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">¥86.5 万</div>
+                        <div class="data-label">商城月 GMV</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">28.6%</div>
+                        <div class="data-label">报价转化率</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">96.2%</div>
+                        <div class="data-label">客户满意度</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">1,289</div>
+                        <div class="data-label">今日交互量</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">89/102</div>
+                        <div class="data-label">终端在线率</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">2.3 秒</div>
+                        <div class="data-label">平均响应时间</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 fade-in">
+                    <div class="data-card">
+                        <div class="data-number">82.6%</div>
+                        <div class="data-label">画像完整度</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA 区域 -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title fade-in">开启智能化转型新篇章</h2>
+            <p class="fade-in" style="font-size: 1.3rem; opacity: 0.95;">一汽丰田具身智能系统 V3.1，助力经销商实现数字化转型，提升客户体验，驱动业务增长</p>
+            <button class="cta-button fade-in">
+                <i class="bi bi-play-circle me-2"></i>立即体验
+            </button>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2026 一汽丰田汽车有限公司 版权所有</p>
+            <p class="footer-text" style="margin-top: 0.5rem; font-size: 0.9rem;">系统版本：V3.1 | 文档生成日期：2026-03-05</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 滚动动画
+        function checkFadeIn() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkFadeIn);
+        window.addEventListener('load', checkFadeIn);
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'linear-gradient(135deg, rgba(0,0,0,0.95) 0%, rgba(26,26,26,0.95) 100%)';
+            } else {
+                navbar.style.background = 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)';
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+            <!-- 智能报价中心 -->
+            <section id="quote-center" class="col-12 py-4 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4><i class="bi bi-calculator me-2"></i>智能报价中心</h4>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-primary"><i class="bi bi-plus me-1"></i>新建报价单</button>
+                        <button class="btn btn-sm btn-outline-primary"><i class="bi bi-download me-1"></i>导出报价</button>
+                    </div>
+                </div>
+
+                <!-- 报价中心统计卡片 -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card card-hover h-100 border-primary">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted small"><i class="bi bi-file-earmark-text me-1"></i>今日报价生成量</h6>
+                                <div class="d-flex justify-content-between align-items-end mt-2">
+                                    <div>
+                                        <p class="h3 mb-0 text-primary">523</p>
+                                        <p class="text-muted small mb-0">较昨日 +18.5%</p>
+                                    </div>
+                                    <div class="text-primary">
+                                        <i class="bi bi-calculator" style="font-size: 2.5rem; opacity: 0.3;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card card-hover h-100 border-success">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted small"><i class="bi bi-check-circle me-1"></i>报价转化率</h6>
+                                <div class="mt-2">
+                                    <p class="h3 mb-0 text-success">28.6%</p>
+                                    <p class="text-muted small mb-1">较上周 +2.3%</p>
+                                    <div class="progress" style="height: 6px;">
+                                        <div class="progress-bar bg-success" style="width: 28.6%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card card-hover h-100 border-info">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted small"><i class="bi bi-geo-alt me-1"></i>全国统一报价</h6>
+                                <div class="mt-2">
+                                    <p class="h3 mb-0 text-info">32</p>
+                                    <p class="text-muted small mb-1">覆盖城市数量</p>
+                                    <span class="badge bg-info">实时更新</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card card-hover h-100 border-warning">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted small"><i class="bi bi-clock me-1"></i>平均响应时间</h6>
+                                <div class="mt-2">
+                                    <p class="h3 mb-0 text-warning">2.3 秒</p>
+                                    <p class="text-muted small mb-1">董总要求：3 秒内</p>
+                                    <span class="badge bg-success">达标</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快速报价入口 -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-lightning-charge me-1"></i>快速报价</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">车型系列</label>
+                                <select class="form-select">
+                                    <option value="">请选择车型</option>
+                                    <option value="camry">凯美瑞</option>
+                                    <option value="rav4">RAV4 荣放</option>
+                                    <option value="corolla">卡罗拉</option>
+                                    <option value="crown">皇冠陆放</option>
+                                    <option value="frontlander">锋兰达</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">配置版本</label>
+                                <select class="form-select" disabled>
+                                    <option value="">先选车型</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">所在地区</label>
+                                <select class="form-select">
+                                    <option value="">选择地区</option>
+                                    <option value="beijing">北京</option>
+                                    <option value="shanghai">上海</option>
+                                    <option value="chengdu">成都</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">客户类型</label>
+                                <select class="form-select">
+                                    <option value="new">新客户</option>
+                                    <option value="old">老客户置换</option>
+                                    <option value="finance">金融贷款</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 d-flex align-items-end">
+                                <button class="btn btn-primary w-100"><i class="bi bi-calculator me-1"></i>立即计算</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 报价示例展示 -->
+                <div class="row">
+                    <div class="col-lg-8 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="bi bi-receipt me-1"></i>报价单示例</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="border rounded p-3 bg-light">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="mb-0">凯美瑞 2.5G 豪华版 报价单</h5>
+                                        <span class="badge bg-primary">全国统一价</span>
+                                    </div>
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <p class="text-muted small mb-1">官方指导价</p>
+                                            <p class="h4 mb-0">¥209,800</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p class="text-muted small mb-1">当前优惠</p>
+                                            <p class="h4 text-success mb-0">-¥15,000</p>
+                                        </div>
+                                    </div>
+                                    <div class="border-top pt-3">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">裸车价</span>
+                                            <span class="fw-bold">¥194,800</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">购置税</span>
+                                            <span class="fw-bold">¥17,239</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span class="text-muted">保险预估</span>
+                                            <span class="fw-bold">¥6,500</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-3">
+                                            <span class="text-muted">上牌费</span>
+                                            <span class="fw-bold">¥500</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between p-3 bg-white rounded border">
+                                            <span class="h5 mb-0">落地总价</span>
+                                            <span class="h4 text-primary mb-0">¥219,039</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2 mt-3">
+                                        <button class="btn btn-sm btn-outline-primary"><i class="bi bi-qrcode me-1"></i>扫码保存</button>
+                                        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-share me-1"></i>分享报价</button>
+                                        <button class="btn btn-sm btn-outline-success"><i class="bi bi-calendar-check me-1"></i>预约试驾</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="bi bi-wallet2 me-1"></i>金融方案推荐</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-success mb-3">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    <strong>推荐方案：</strong>首付 30% 3 年免息
+                                </div>
+                                <div class="border rounded p-3 mb-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">首付 30%</span>
+                                        <span class="fw-bold">¥58,440</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">贷款金额</span>
+                                        <span class="fw-bold">¥136,360</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">分期期数</span>
+                                        <span class="fw-bold">36 期</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">月供</span>
+                                        <span class="fw-bold text-primary">¥4,536</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="text-muted">利息</span>
+                                        <span class="fw-bold text-success">¥0 (免息)</span>
+                                    </div>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary"><i class="bi bi-check-circle me-1"></i>选择此方案</button>
+                                    <button class="btn btn-outline-secondary"><i class="bi bi-list-ul me-1"></i>查看全部方案</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 最近报价记录 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="bi bi-clock-history me-1"></i>最近报价记录</h6>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>报价单号</th>
+                                        <th>车型</th>
+                                        <th>配置</th>
+                                        <th>地区</th>
+                                        <th>落地价</th>
+                                        <th>报价时间</th>
+                                        <th>状态</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>QT-20240520-001</code></td>
+                                        <td>凯美瑞</td>
+                                        <td>2.5G 豪华版</td>
+                                        <td>成都</td>
+                                        <td class="fw-bold">¥219,039</td>
+                                        <td>2024-05-20 14:32</td>
+                                        <td><span class="badge bg-success">已发送</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye me-1"></i>查看</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>QT-20240520-002</code></td>
+                                        <td>RAV4 荣放</td>
+                                        <td>2.0L CVT 两驱风尚版</td>
+                                        <td>北京</td>
+                                        <td class="fw-bold">¥198,500</td>
+                                        <td>2024-05-20 14:28</td>
+                                        <td><span class="badge bg-success">已发送</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye me-1"></i>查看</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>QT-20240520-003</code></td>
+                                        <td>卡罗拉</td>
+                                        <td>1.2T CVT 精英版</td>
+                                        <td>上海</td>
+                                        <td class="fw-bold">¥128,800</td>
+                                        <td>2024-05-20 14:15</td>
+                                        <td><span class="badge bg-warning text-dark">待发送</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye me-1"></i>查看</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
